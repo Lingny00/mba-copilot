@@ -3,8 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: theme('colors.slate.50');
+  --foreground: theme('colors.slate.900');
+  accent-color: theme('colors.columbia.600');
+}
+
+::selection {
+  @apply bg-columbia-100 text-columbia-900;
+}
+
+button:focus-visible, a:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-columbia-600;
 }
 
 body {
@@ -31,6 +40,17 @@ body {
 }
 
 /* Markdown content styling */
+.markdown-content {
+  @apply leading-relaxed break-words;
+}
+
+.markdown-content > :first-child { margin-top: 0; }
+.markdown-content > :last-child { margin-bottom: 0; }
+
+.markdown-content a {
+  @apply underline underline-offset-2;
+}
+
 .markdown-content h1,
 .markdown-content h2,
 .markdown-content h3 {
@@ -55,7 +75,7 @@ body {
 }
 
 .markdown-content code {
-  @apply bg-slate-100 px-1.5 py-0.5 rounded text-sm;
+  @apply bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded text-sm;
 }
 
 .markdown-content pre {
@@ -63,11 +83,11 @@ body {
 }
 
 .markdown-content pre code {
-  @apply bg-transparent p-0;
+  @apply bg-transparent text-inherit p-0;
 }
 
 .markdown-content blockquote {
-  @apply border-l-4 border-slate-300 pl-4 text-slate-600 italic;
+  @apply border-l-4 border-columbia-300 pl-4 italic;
 }
 
 /* Loading dots animation */
